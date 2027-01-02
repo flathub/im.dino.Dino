@@ -17,37 +17,11 @@
     ],
     "modules": [
         {
-            "name": "protobuf",
-            "buildsystem": "cmake-ninja",
-            "config-opts": [
-                "-Dprotobuf_BUILD_TESTS=OFF",
-                "-Dprotobuf_BUILD_LIBUPB=OFF"
-            ],
-            "cleanup": [
-                "*"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz",
-                    "sha512": "ffd8b3a14d5f387f134e66f08b233605a455292988e7dfaa215ed42b582c36b2b10f64d42ee8027d260b1997fce865bb38ad4f6a7a42e488185cb7a3ce2143fb",
-                    "x-checker-data": {
-                        "type": "anitya",
-                        "project-id": 3715,
-                        "stable-only": true,
-                        "url-template": "https://github.com/protocolbuffers/protobuf/releases/download/v$version/protobuf-$version.tar.gz"
-                    }
-                }
-            ]
-        },
-        {
             "name": "libprotobuf-c",
-            "buildsystem": "autotools",
             "config-opts": [
-                "CFLAGS=-fPIC"
-            ],
-            "post-install": [
-                "rm /app/lib/*.so"
+                "--disable-protoc",
+                "--disable-shared",
+                "--with-pic"
             ],
             "cleanup": [
                 "*"
@@ -60,26 +34,20 @@
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 3716,
-                        "stable-only": true,
                         "url-template": "https://github.com/protobuf-c/protobuf-c/releases/download/v$version/protobuf-c-$version.tar.gz"
                     }
-                },
-                {
-                    "type": "patch",
-                    "path": "protobuf-c-build-fix.patch"
                 }
             ]
         },
         {
             "name": "libomemo-c",
-            "buildsystem": "meson",
+            "buildsystem": "cmake-ninja",
             "config-opts": [
-                "-Dtests=false",
-                "-Ddefault_library=static"
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+                "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
             ],
             "cleanup": [
-                "/lib/pkgconfig",
-                "/include"
+                "*"
             ],
             "sources": [
                 {
@@ -89,7 +57,6 @@
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 359676,
-                        "stable-only": true,
                         "url-template": "https://github.com/dino/libomemo-c/releases/download/v$version/libomemo-c-$version.tar.gz"
                     }
                 }
@@ -97,12 +64,9 @@
         },
         {
             "name": "qrencode",
-            "buildsystem": "autotools",
-            "build-options": {
-                "cflags": "-fPIC"
-            },
             "config-opts": [
-                "--disable-shared"
+                "--disable-shared",
+                "--with-pic"
             ],
             "cleanup": [
                 "*"
@@ -115,7 +79,6 @@
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 12834,
-                        "stable-only": true,
                         "url-template": "https://github.com/fukuchi/libqrencode/archive/refs/tags/v$version.tar.gz"
                     }
                 }
@@ -124,7 +87,6 @@
         {
             "name": "dino",
             "buildsystem": "meson",
-            "builddir": true,
             "cleanup": [
                 "/include",
                 "/share/vala"
@@ -137,7 +99,6 @@
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 18608,
-                        "stable-only": true,
                         "url-template": "https://github.com/dino/dino/releases/download/v$version/dino-$version.tar.gz"
                     }
                 }

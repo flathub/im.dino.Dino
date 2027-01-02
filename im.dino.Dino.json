@@ -63,6 +63,10 @@
                         "stable-only": true,
                         "url-template": "https://github.com/protobuf-c/protobuf-c/releases/download/v$version/protobuf-c-$version.tar.gz"
                     }
+                },
+                {
+                    "type": "patch",
+                    "path": "protobuf-c-build-fix.patch"
                 }
             ]
         },
